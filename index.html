@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SemaCan AI</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="icon" type="image/png" href="./public/icon.png">
+</head>
+<body>
+    <!-- Menu Toggle (Mobile) -->
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <button class="new-chat-btn" onclick="createNewChat()">
+                <span>+</span> Yeni Sohbet
+            </button>
+        </div>
+        <div class="chat-list" id="chatList">
+            <!-- Chat history will be loaded here -->
+        </div>
+    </aside>
+
+    <!-- Main Chat Container -->
+    <main class="main-container">
+        <header class="chat-header">
+            <h2>Sema Can AI V1.0</h2>
+            <div class="model-selector">
+                <label for="modelSelect">Model:</label>
+                <select id="modelSelect">
+                    <option value="claude-sonnet-4-0">Claude 4 Sonnet</option>
+                    <option value="claude-opus-4-0">Claude 4 Opus</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="welcome-message">
+                <img class="welcome-icon" src="./public/icon.png">
+                <h3>Merhaba! Ben SemaCan AI !👋</h3>
+                <p>Size nasıl yardımcı olabilirim?</p>
+            </div>
+        </div>
+
+        <div class="input-container">
+            <div class="input-wrapper">
+                <div class="input-box">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Mesajınızı yazın..." 
+                        rows="1"
+                    ></textarea>
+                    <div class="token-counter" id="tokenCounter">~0 token</div>
+                </div>
+                <button class="send-button" id="sendButton">
+                    <span>SemaCan'a Sor</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/chat.js"></script>
+</body>
+</html>
